@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Marketing Automation Launcher</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f7fa; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; color: #2c3e50; }
+  .card { max-width: 520px; width: 100%; background: #ffffff; border: 1px solid #e1e8ed; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); padding: 48px 40px; text-align: center; }
+  .icon { width: 72px; height: 72px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .icon svg { width: 36px; height: 36px; fill: #fff; }
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 12px; color: #1a202c; }
+  p { font-size: 14px; line-height: 1.6; color: #5a6c7d; margin-bottom: 8px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; margin: 20px 0 24px; padding: 10px 16px; background: #f0fdf4; color: #15803d; border-radius: 999px; font-size: 13px; font-weight: 500; }
+  .status .dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  button { background: #3498db; color: #ffffff; border: 0; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.15s ease; margin-top: 4px; }
+  button:hover { background: #2980b9; }
+  button:active { background: #1f6699; }
+  .hint { margin-top: 20px; font-size: 12px; color: #94a3b8; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M21 6h-2.5l-1-1H17V4h-2v1h-1.59c-.26 0-.52.11-.71.29L10 8H4c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 13H4V10h6c.53 0 1.04-.21 1.41-.59L13.41 7H17v1h.5l1 1H21v10z"/>
+        <path d="M12 17.5c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/>
+      </svg>
+    </div>
+    <h1>Marketing Automation</h1>
+    <div class="status">
+      <span class="dot"></span>
+      <span id="statusText">Launching Marketing Automation...</span>
+    </div>
+    <p>Marketing Automation has opened in a new browser tab. You can close this view or return to your CRM dashboard.</p>
+    <p style="margin-top: 24px;">If the new tab didn't open (popup blocker), click below:</p>
+    <button onclick="openMA()">Open Marketing Automation</button>
+    <p class="hint">Tab: marketingautomation.zoho.com</p>
+  </div>
+<script>
+  const MA_URL = "https://marketingautomation.zoho.com/";
+  let opened = false;
+  function openMA() {
+    const win = window.open(MA_URL, "_blank");
+    if (win) {
+      opened = true;
+      document.getElementById("statusText").textContent = "Marketing Automation opened in new tab";
+    } else {
+      document.getElementById("statusText").textContent = "Popup blocked - click button below to launch";
+    }
+  }
+  window.addEventListener("load", function () {
+    setTimeout(function () { if (!opened) openMA(); }, 400);
+  });
+</script>
+</body>
+</html>
